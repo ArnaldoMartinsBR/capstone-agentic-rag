@@ -1,0 +1,98 @@
+[
+    {
+        "title": "High CPU Utilization Troubleshooting",
+        "issue": "A server runs at high CPU utilization, usually above 90 percent for 15 minutes or more.",
+        "symptoms": "Slow responses, request timeouts, queued work and a high CPU reading on the monitoring dashboard.",
+        "diagnostics": "Identify the top CPU processes. Check whether a scheduled job or batch run started at the same time. Check for a recent deployment.",
+        "action": "Reschedule non-urgent jobs. Stop a runaway process only after the owner agrees. Add capacity if the high load is expected to continue.",
+        "escalation": "If CPU stays above 90 percent for 30 minutes, or customers are affected, escalate to the owning application team and the on-call manager."
+    },
+    {
+        "title": "High Memory Utilization Troubleshooting",
+        "issue": "Memory utilization is high, for example above 90 percent, and may keep rising.",
+        "symptoms": "Slow application response, heavy paging to disk, and out-of-memory warnings in the event or application log.",
+        "diagnostics": "Find the processes with the largest memory use. Check whether memory keeps growing after a restart, which suggests a leak. Review recent changes and the application log for memory errors.",
+        "action": "Capture a memory dump or heap report before any restart so the owner can analyze it. Restart the affected service in a planned window if business impact allows. Clear caches that can be rebuilt safely. Confirm that memory returns to a normal level.",
+        "escalation": "If memory is above 90 percent again within a few hours of a restart, or the service is degraded, escalate to the application team to investigate a possible leak. Inform the on-call manager for Critical services."
+    },
+    {
+        "title": "Disk Space Management",
+        "issue": "A volume is almost full, for example above 85 percent, which can stop logs, databases and backups.",
+        "symptoms": "Write errors, failed backups, low free space warnings, and services that stop saving data.",
+        "diagnostics": "Find the largest folders and files. Check log growth and old backup copies. Check whether a database transaction log is full.",
+        "action": "Remove or compress logs that are past their retention period, following the retention policy. Move old archives to storage. Never delete data that has no approved retention rule. Record what was removed.",
+        "escalation": "If free space falls below 5 percent, or a database or backup is affected, escalate to the storage or database team. Raise a change request for any permanent capacity increase."
+    },
+    {
+        "title": "Server Availability and Restart Procedure",
+        "issue": "A server does not respond to ping, remote login or health checks.",
+        "symptoms": "A monitoring alert for server down, no remote session, and service endpoints that do not respond.",
+        "diagnostics": "Check the hypervisor or cloud console for the server state. Check network reachability from a second location. Check the last change or patch window.",
+        "action": "If the server is hung and a restart is approved, use the standard restart procedure and inform the application owner first. Confirm that services start and health checks pass. Review the system log after the restart to find the cause.",
+        "escalation": "If the server does not return within 15 minutes, or it is a Critical server, escalate to the infrastructure operations team and the owning team."
+    },
+    {
+        "title": "Network Connectivity Troubleshooting",
+        "issue": "A server cannot reach another server or service, or users cannot reach an application.",
+        "symptoms": "Timeouts, connection refused messages, or intermittent slowness depending on the route.",
+        "diagnostics": "Check that the server has an address and a default gateway. Test name resolution. Test the port the application needs. Check the firewall rule and the load balancer status.",
+        "action": "Restore the correct route or firewall rule through the approved change process. Restart a network service only if it is approved. Verify the connection from both ends.",
+        "escalation": "If the fault affects more than one server or a whole site, escalate to the network team at once and inform the incident manager."
+    },
+    {
+        "title": "Database Connectivity Troubleshooting",
+        "issue": "An application cannot connect to its database, or connections fail intermittently.",
+        "symptoms": "Connection refused, login failed, timeouts, or a message that the connection pool is exhausted.",
+        "diagnostics": "Check that the database service is running. Compare the connection count with the limit. Check the database listener and port. Check whether credentials were recently changed or have expired.",
+        "action": "Restart the application connection pool if approved. Ask the database team to raise the pool limit or clear idle sessions. Do not share or change credentials in chat. Use the approved secrets process.",
+        "escalation": "If the database is unavailable or a Critical service is affected, escalate to the database team and the on-call manager."
+    },
+    {
+        "title": "Application Service Failure",
+        "issue": "An application service has stopped or keeps crashing.",
+        "symptoms": "Service status shows stopped or restarting, errors in the application log, and users see error pages.",
+        "diagnostics": "Check the service status and the latest application log entries. Check dependencies such as the database and the network. Check recent deployments and configuration changes.",
+        "action": "Restart the service once if the failure looks transient and the owner agrees. Roll back the latest change if it is the likely cause. Record the exact error text for the owner.",
+        "escalation": "If the service fails again after one restart, or it is business critical, escalate to the application owner team and log an incident with severity High or Critical."
+    },
+    {
+        "title": "Incident Severity Classification",
+        "issue": "Each incident needs a severity so that the right team responds at the right speed.",
+        "symptoms": "Severity is based on business impact, not on a single technical symptom.",
+        "diagnostics": "Ask: Is a business-critical service down or degraded? How many users are affected? Is there a security or data risk? Is there a workaround?",
+        "action": "Critical: a business-critical service is down, or there is a security or data-loss risk. High: a service is degraded with no workaround. Medium: a degraded service with a workaround. Low: a minor issue with little business impact.",
+        "escalation": "Change the severity when the impact changes. Critical and High incidents need a named owner within 15 minutes."
+    },
+    {
+        "title": "Incident Escalation Procedure",
+        "issue": "An incident needs help beyond the first responder.",
+        "symptoms": "The fix is not known, the first responder is blocked, or the impact is growing.",
+        "diagnostics": "Confirm the severity. Note what has been tried and when. Identify the owning team from the service inventory.",
+        "action": "Escalate in this order: the owning team lead, then the on-call manager for Critical incidents. Send a short update with the server, symptom, impact, steps tried and next step. Keep the incident record current.",
+        "escalation": "Critical incidents go to the on-call manager at once. Escalate again if no update is given within 30 minutes."
+    },
+    {
+        "title": "Backup Failure Troubleshooting",
+        "issue": "A scheduled backup job failed or did not finish.",
+        "symptoms": "Failed job status in the backup console, missing recovery points, or backup agent errors.",
+        "diagnostics": "Read the job error message. Check that the backup agent service is running. Check free space on the backup target. Check that the source server is reachable.",
+        "action": "Restart the backup agent if approved. Free space on the backup target through the approved clean-up process. Run the job again and confirm that it completes. Check that the newest restore point can be used.",
+        "escalation": "If two runs fail in a row, or business-critical data has no recent recovery point, escalate to the backup team and the owning application or database team."
+    },
+    {
+        "title": "Monitoring and Alert Response",
+        "issue": "A monitoring alert fires and someone must decide what to do.",
+        "symptoms": "Alerts for CPU, memory, disk, service status or server availability.",
+        "diagnostics": "Check the alert time and the current metric value. Check whether the alert is a known issue or planned work. Check for duplicate alerts.",
+        "action": "Acknowledge the alert. Follow the matching troubleshooting document. Record the outcome in the incident or alert log. Change alert thresholds only through the monitoring team.",
+        "escalation": "If the alert is for a Critical server and the cause is still unknown after 15 minutes, raise an incident and escalate."
+    },
+    {
+        "title": "Basic Server Health Checks",
+        "issue": "A regular check confirms that a server is healthy.",
+        "symptoms": "Not applicable. This is a routine check.",
+        "diagnostics": "Check CPU, memory and disk utilization. Check that critical services are running. Check the last successful backup. Check for pending security updates.",
+        "action": "Record the results. Treat utilization of 85 percent or more as Warning, and 95 percent or more as Critical, which is the status rule used for the lab data. Raise an incident for any Critical result.",
+        "escalation": "Report repeated Warning results for the same server to the owning team at the weekly review."
+    }
+]
