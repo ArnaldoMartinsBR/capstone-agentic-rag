@@ -10,20 +10,18 @@ An **IT Infrastructure Operations Assistant** that answers on-call questions by 
 - **OpenTelemetry tracing** (shown in the notebook, and in Jaeger when Docker is available).
 - An **evaluation** with an LLM judge (relevance, groundedness, completeness) and a code rule for tool usage.
 
-> A Portuguese study version of the same notebook is included: `capstone_agentic_rag_PT.ipynb` (see `LEIA-ME.md`). The code is identical; only comments, messages and explanations are translated.
-
 ## Files
 
 | File | Purpose |
 |---|---|
 | `capstone_agentic_rag_EN.ipynb` | **The deliverable.** Complete project: code and explanations, 12 sections |
-| `capstone_agentic_rag_PT.ipynb` | Same notebook, explained in Portuguese (study version) |
+| `capstone_agentic_rag_EN_executed.ipynb` | The same notebook after a full real run, with all outputs (read it without running anything) |
 | `it_infrastructure_data.xlsx` | Course workbook: `Infrastructure` (14), `Incidents` (14), `Service_Inventory` (9) |
 | `KB_DOCS.json` | Course knowledge base: 12 troubleshooting procedures |
 | `requirements.txt` | Pinned packages (same as the course lab) |
 | `.env.example` | Settings template. Copy to `.env` and add your key |
 | `docker-compose.yml` | Starts Jaeger (optional) |
-| `.gitignore` | Keeps `.env` and runtime files out of Git |
+| `.gitignore` | Keeps `.env`, `venv/` and runtime files out of Git |
 
 ## How the capstone requirements are met
 
@@ -37,11 +35,21 @@ An **IT Infrastructure Operations Assistant** that answers on-call questions by 
 | Tracing with OpenTelemetry | Sections 9 and 10 (includes an error span demo) |
 | Evaluation (extra, from the course README) | Section 11 |
 
-## Run it (Windows, VS Code)
+## Run it (Windows, VS Code, PowerShell)
 
-1. Open this folder in VS Code (**File > Open Folder**).
-2. Select the **existing Python 3.10** interpreter used in the course (`Ctrl+Shift+P` > *Python: Select Interpreter*). Do not create a new environment.
-3. Install the packages in a VS Code terminal:
+1. Open this folder in VS Code (**File > Open Folder**) and open a terminal (**Terminal > New Terminal**, PowerShell).
+2. Create and activate a virtual environment (Python 3.10):
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+   If PowerShell blocks the activation script ("running scripts is disabled on this system"), allow it for this terminal session only, then activate again:
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   .\venv\Scripts\Activate.ps1
+   ```
+   The prompt now starts with `(venv)`. *(In the course lab environment you can skip this step and use its existing Python 3.10.)*
+3. Install the packages (with `(venv)` active):
    ```powershell
    python -m pip install -r requirements.txt
    ```
@@ -50,8 +58,12 @@ An **IT Infrastructure Operations Assistant** that answers on-call questions by 
    Copy-Item .env.example .env
    ```
    Open `.env` and replace `your_openai_api_key_here` with your key. Never commit `.env`.
-5. *(Optional)* Start Jaeger: start Docker Desktop, then `docker compose up -d`. UI at <http://localhost:16686>.
-6. Open `capstone_agentic_rag_EN.ipynb`, choose the Python 3.10 kernel, and run all cells **from top to bottom**.
+5. *(Optional)* Start Jaeger to see the traces in a UI at <http://localhost:16686>:
+   - with Docker: `docker compose up -d`
+   - without Docker: download the Jaeger v2 binary for Windows from <https://www.jaegertracing.io/download/> and run `.\jaeger.exe` in a separate terminal.
+
+   If Jaeger is not running, the notebook still shows the trace itself (Section 10).
+6. Open `capstone_agentic_rag_EN.ipynb`, choose the kernel **`venv\Scripts\python.exe`** (*Select Kernel > Python Environments*), and run all cells **from top to bottom**.
 
 ## What you should see
 
